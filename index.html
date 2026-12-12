@@ -909,7 +909,7 @@
     color: var(--crimson);
     white-space: nowrap;
   }
-  .apply { scroll-margin-top: 120px; }
+  .apply { scroll-margin-top: 200px; }
 
   .field-block { margin: 8px 0 22px; }
   .field-grid {
@@ -1262,6 +1262,7 @@
   .apply .apply-desc { font-size: 13px; color: var(--mute); margin-bottom: 16px; word-break: keep-all; }
   .apply-form { display: grid; gap: 12px; }
   .f-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  .f-row:has(select[name="applyType"]) { grid-template-columns: 1fr; }
   .f-field { display: grid; gap: 6px; }
   .f-field.is-wide { grid-column: 1 / -1; }
   .f-field label { font-size: 12.5px; font-weight: 800; color: var(--ink); }
@@ -1391,6 +1392,199 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ── 2027 연말 사전 신청 혜택 (2026-12-31 23:59 KST 이후에는 스크립트가 제거) ── */
+  body.yearend-live .foot { padding-bottom: calc(72px + var(--safe-b)); }
+  body.yearend-open { overflow: hidden; }
+  .yearend {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .yearend[hidden] { display: none !important; }
+  .yearend-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(11, 32, 72, 0.46);
+    cursor: pointer;
+  }
+  .yearend-sheet {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-height: min(68vh, 560px);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid rgba(11, 32, 72, 0.16);
+    box-shadow: 0 -12px 40px rgba(11, 32, 72, 0.22);
+  }
+  .yearend-sheet::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 3px;
+    margin: 8px auto 0;
+    background: rgba(11, 32, 72, 0.22);
+    flex: none;
+  }
+  .yearend-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    align-items: start;
+    padding: 10px 16px 12px;
+    background: var(--navy);
+    color: var(--sand);
+    flex: none;
+  }
+  .yearend-kicker {
+    grid-column: 1;
+    font-family: Outfit, Pretendard, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #F0A0B0;
+  }
+  .yearend-head h2 {
+    grid-column: 1;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .yearend-x {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid rgba(246, 228, 196, 0.45);
+    color: var(--sand);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .yearend-body {
+    overflow: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    padding: 14px 16px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .yearend-lead {
+    font-size: 14px;
+    line-height: 1.55;
+    word-break: keep-all;
+    margin-bottom: 12px;
+  }
+  .yearend-lead strong { font-weight: 800; }
+  .yearend-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .yearend-item {
+    padding: 10px 12px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+  }
+  .yearend-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .yearend-item h3 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .yearend-item h3 span {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mute);
+  }
+  .yearend-item .btn { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+  .yearend-dl { margin: 0; display: grid; gap: 2px; }
+  .yearend-dl div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .yearend-dl dt, .yearend-dl dd { margin: 0; font-size: 13px; }
+  .yearend-dl dt { color: var(--mute); font-weight: 700; }
+  .yearend-dl dd { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .yearend-dl .is-final dt,
+  .yearend-dl .is-final dd {
+    color: var(--crimson-deep);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .yearend-basis, .yearend-except {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--mute);
+    word-break: keep-all;
+  }
+  .yearend-notes {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--mute);
+    word-break: keep-all;
+  }
+  .yearend-notes strong { color: var(--ink); }
+  .yearend-actions {
+    flex: none;
+    padding: 10px 16px calc(10px + var(--safe-b));
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+  .yearend-today {
+    width: 100%;
+    min-height: 40px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--mute);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .yearend-fab {
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + var(--safe-b));
+    z-index: 70;
+    min-height: 40px;
+    padding: 8px 12px;
+    background: var(--navy);
+    color: var(--sand);
+    border: 1px solid rgba(246, 228, 196, 0.4);
+    box-shadow: 0 8px 20px rgba(11, 32, 72, 0.24);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .yearend-fab[hidden] { display: none !important; }
+  @media (min-width: 781px) {
+    .yearend { align-items: center; padding: 28px 16px; }
+    .yearend-sheet {
+      width: min(560px, 100%);
+      max-height: min(86vh, 760px);
+      box-shadow: 0 18px 50px rgba(11, 32, 72, 0.28);
+    }
+    .yearend-sheet::before { display: none; }
+    .yearend-head h2 { font-size: 20px; }
   }
 </style>
 </head>
@@ -1603,7 +1797,7 @@
         <button type="button" class="choose-card" data-go="real">
           <span class="mark">Re:Al</span>
           <h3>움직임으로 유지·확장</h3>
-          <p>누구나. 패시브 원데이는 12월 과정 마감, 2027년 1월 24일(일) 과정을 모집합니다. PAR 정규반으로 유지·확장을 배울 때.</p>
+          <p>누구나. 패시브 원데이는 12월 과정 마감, 1차 2027년 1월 24일(일)·2차 2월 사전 대기를 받습니다. PAR 정규반으로 유지·확장을 배울 때.</p>
           <span class="go">Re:Al 상세 보기 →</span>
         </button>
       </div>
@@ -1635,7 +1829,7 @@
         <button type="button" class="track-door is-active" data-cmt-track="regular" role="tab" aria-selected="true" aria-controls="cmt-track-regular" id="cmt-door-regular">
           <span class="k">2027년 3월</span>
           <h3>도수치료</h3>
-          <p>6회 · 사전 등록</p>
+          <p>3월 개강 · 9월 대기</p>
         </button>
         <button type="button" class="track-door" data-cmt-track="study" role="tab" aria-selected="false" aria-controls="cmt-track-study" id="cmt-door-study">
           <span class="k">이어가기</span>
@@ -1737,12 +1931,12 @@
       </div>
       <div class="enroll">
         <h3>2027년 사전 등록</h3>
-        <p>2027년 3월 기수 사전 등록입니다. 신청서 제출 후 개별 연락으로 등록 절차를 안내드립니다. 정원 8명, 입금 완료 순으로 마감됩니다.</p>
+        <p>1차 2027년 3월 7일(일) 개강 기수를 사전 등록합니다. 2차 2027년 9월은 사전 대기이며, 정확한 일정은 추후 공지합니다. 신청서 제출 후 개별 연락으로 등록 절차를 안내드립니다. 정원 8명, 입금 완료 순으로 마감됩니다.</p>
       </div>
 
-      <div class="apply">
-        <h3>2027년 3월 기수 사전 등록</h3>
-        <p class="apply-desc">2027년 3월 7일(일) 개강, 3개월 과정, 일요일 6회(3/7, 3/21, 4/4, 4/18, 5/9, 5/23), 리얼무브먼트 약수점, 정원 8명입니다. 확인 후 개별 연락드립니다.</p>
+      <div class="apply" id="cmt-regular-apply">
+        <h3>2027년 기수 사전 등록</h3>
+        <p class="apply-desc">1차 2027년 3월 7일(일) 개강, 3개월 과정, 일요일 6회(3/7, 3/21, 4/4, 4/18, 5/9, 5/23), 리얼무브먼트 약수점, 정원 8명. 2차 2027년 9월은 사전 대기이며 정확한 일정은 추후 공지합니다. 확인 후 개별 연락드립니다.</p>
         <form class="apply-form" data-course="CMT 임상 도수치료 과정" data-course-code="cmt" data-success="apply-success-cmt" data-error="apply-error-cmt">
           <div class="f-row">
             <div class="f-field">
@@ -1777,9 +1971,22 @@
               <label for="cmt-type">사전 등록 <span class="req">*</span></label>
               <select id="cmt-type" name="applyType" required>
                 <option value="">선택해 주세요</option>
-                <option value="2027-03">2027년 3월 기수 (3월 7일 개강 · 6회)</option>
+                <option value="2027년 3월 7일(일) 개강 (6회)">2027년 3월 7일(일) 개강 (6회)</option>
+                <option value="2027년 9월 사전 대기 (정확한 일정은 추후 공지)">2027년 9월 사전 대기 (정확한 일정은 추후 공지)</option>
               </select>
             </div>
+          </div>
+          <div class="f-field">
+            <label for="cmt-source">유입 경로</label>
+            <select id="cmt-source" name="source">
+              <option value="">선택해 주세요 (선택)</option>
+              <option value="인스타 광고">인스타 광고</option>
+              <option value="인스타그램">인스타그램</option>
+              <option value="네이버 블로그">네이버 블로그</option>
+              <option value="물작메 카페">물작메 카페</option>
+              <option value="지인 추천">지인 추천</option>
+              <option value="기타">기타</option>
+            </select>
           </div>
           <div class="f-field is-wide">
             <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;">
@@ -2021,7 +2228,7 @@
         <button type="button" class="track-door is-active" data-ifc-track="regular" role="tab" aria-selected="true" aria-controls="ifc-track-regular" id="ifc-door-regular">
           <span class="k">2027년 4월</span>
           <h3>얼굴교정</h3>
-          <p>사전 등록 · 대기</p>
+          <p>4월 개강 · 10월 대기</p>
         </button>
         <button type="button" class="track-door" data-ifc-track="research" role="tab" aria-selected="false" aria-controls="ifc-track-research" id="ifc-door-research">
           <span class="k">정기</span>
@@ -2054,7 +2261,7 @@
         </ul>
       </div>
       <div class="facts">
-        <div class="fact"><div class="k">일정</div><div class="v">매년 4월·10월 개강 · 다음 기수 2027년 4월<br>10:00–17:00 · 6시간씩 3일</div></div>
+        <div class="fact"><div class="k">일정</div><div class="v">매년 4월·10월 개강<br>1차 2027년 4월 개강<br>2차 2027년 10월 사전 대기<br>10:00–17:00 · 6시간씩 3일</div></div>
         <div class="fact"><div class="k">장소</div><div class="v">약수역 도보 약 3분</div></div>
         <div class="fact"><div class="k">대상</div><div class="v">누구나<br>학회원·연구 모임 연계</div></div>
       </div>
@@ -2109,13 +2316,13 @@
         <p>정원은 입금 완료 순입니다. 신청만으로는 자리가 확정되지 않으며, 안내에 따라 입금까지 해야 접수가 완료됩니다.</p>
       </div>
       <div class="enroll">
-        <h3>사전 등록 · 대기 신청</h3>
-        <p>매년 4월·10월 개강 · 다음 기수 2027년 4월. 사전 등록은 대기 신청이며, 날짜가 확정되면 개별 안내드립니다.</p>
+        <h3>2027년 기수 신청</h3>
+        <p>1차 2027년 4월 개강. 2차 2027년 10월은 사전 대기이며, 정확한 일정은 추후 공지합니다. 신청서 제출 후 개별 연락드립니다.</p>
       </div>
 
-      <div class="apply">
-        <h3>2027년 4월 사전 등록</h3>
-        <p class="apply-desc">매년 4월·10월 개강 · 다음 기수 2027년 4월. 대기 신청이며, 확인 후 개별 연락드립니다.</p>
+      <div class="apply" id="ifc-regular-apply">
+        <h3>2027년 기수 신청</h3>
+        <p class="apply-desc">1차 2027년 4월 개강. 2차 2027년 10월은 사전 대기이며, 정확한 일정은 추후 공지합니다. 매년 4월·10월 개강, 10:00–17:00 · 6시간씩 3일. 확인 후 개별 연락드립니다.</p>
         <form class="apply-form" data-course="IFC 얼굴교정 과정 · 제11기" data-course-code="ifc" data-success="apply-success-ifc" data-error="apply-error-ifc">
           <div class="f-row">
             <div class="f-field">
@@ -2150,9 +2357,22 @@
               <label for="ifc-type">사전 등록 <span class="req">*</span></label>
               <select id="ifc-type" name="applyType" required>
                 <option value="">선택해 주세요</option>
-                <option value="2027-04 대기">매년 4월·10월 개강 · 다음 기수 2027년 4월 사전 등록 (대기)</option>
+                <option value="2027년 4월 개강">2027년 4월 개강</option>
+                <option value="2027년 10월 사전 대기 (정확한 일정은 추후 공지)">2027년 10월 사전 대기 (정확한 일정은 추후 공지)</option>
               </select>
             </div>
+          </div>
+          <div class="f-field">
+            <label for="ifc-source">유입 경로</label>
+            <select id="ifc-source" name="source">
+              <option value="">선택해 주세요 (선택)</option>
+              <option value="인스타 광고">인스타 광고</option>
+              <option value="인스타그램">인스타그램</option>
+              <option value="네이버 블로그">네이버 블로그</option>
+              <option value="물작메 카페">물작메 카페</option>
+              <option value="지인 추천">지인 추천</option>
+              <option value="기타">기타</option>
+            </select>
           </div>
           <div class="f-field is-wide">
             <label for="ifc-note">문의사항</label>
@@ -2371,7 +2591,7 @@
     <div class="wrap">
       <div class="mark">Re:Al</div>
       <h1>Re:Alignment 움직임 과정</h1>
-      <p>푼 몸을 잘 쓰도록, 움직임으로 유지합니다.<br>평가 → 손 → 움직임 흐름에서 Re:Al은 움직임 축입니다.<br>12월 13일(일) 10:00–17:00 패시브 스트레칭 원데이는 마감되었습니다. 2027년 1월 24일(일) 과정을 모집합니다.</p>
+      <p>푼 몸을 잘 쓰도록, 움직임으로 유지합니다.<br>평가 → 손 → 움직임 흐름에서 Re:Al은 움직임 축입니다.<br>12월 13일(일) 10:00–17:00 패시브 스트레칭 원데이는 마감되었습니다. 1차 2027년 1월 24일(일)을 모집하고, 2차 2027년 2월은 사전 대기입니다.</p>
       <div class="badge-row">
         <span class="badge badge-closed">12월 과정 마감</span>
         <span class="badge badge-hot">2027년 1월 24일(일) 모집</span>
@@ -2385,9 +2605,9 @@
     <div class="wrap">
       <div class="track-pick" role="tablist" aria-label="Re:Al 과정 선택">
         <button type="button" class="track-door is-active" data-real-track="oneday" role="tab" aria-selected="true" aria-controls="real-track-oneday" id="real-door-oneday">
-          <span class="k">12월 마감</span>
+          <span class="k">1·2월</span>
           <h3>패시브 스트레칭</h3>
-          <p>1월 24일(일) 모집</p>
+          <p>1월 24일 · 2월 대기</p>
         </button>
         <button type="button" class="track-door" data-real-track="regular" role="tab" aria-selected="false" aria-controls="real-track-regular" id="real-door-regular">
           <span class="k">정규반 · 5·11월</span>
@@ -2403,7 +2623,7 @@
         <p class="course-path">평가 → 손 → <strong>움직임(패시브)</strong></p>
         <div class="facts">
           <div class="fact is-closed"><div class="k">12월 과정</div><div class="v">12월 13일(일) 10:00–17:00 · 마감</div></div>
-          <div class="fact"><div class="k">2027년 1월</div><div class="v">2027년 1월 24일(일) 10:00–17:00</div></div>
+          <div class="fact"><div class="k">모집</div><div class="v">1차 2027년 1월 24일(일) 10:00–17:00<br>2차 2027년 2월 사전 대기</div></div>
           <div class="fact"><div class="k">장소</div><div class="v">리얼무브먼트 약수점<br>정원 4~6명</div></div>
         </div>
         <div class="price-grid is-pair">
@@ -2439,7 +2659,7 @@
             <p>강사 부담이 적은 자세 · 말단에서 근위로 잇는 시퀀스 · 캐딜락·샵 베드에서도 가능</p>
           </div>
         </div>
-        <p class="note" style="margin-bottom:20px">12월 13일(일) 10:00–17:00 과정은 마감되었습니다. 2027년 1월 24일(일) 10:00~17:00 · 리얼무브먼트 약수점 · 정원 4~6명. 신청 확인 후 개별 연락드립니다. PAR 전체는 정규반에서 이어갑니다.</p>
+        <p class="note" style="margin-bottom:20px">12월 13일(일) 10:00–17:00 과정은 마감되었습니다. 1차 2027년 1월 24일(일) 10:00~17:00 · 리얼무브먼트 약수점 · 정원 4~6명. 2차 2027년 2월은 사전 대기이며 정확한 일정은 추후 공지합니다. PAR 전체는 정규반에서 이어갑니다.</p>
         <div class="voice-grid overview-voice">
           <blockquote class="voice">
             <p>촉진, 스트레칭, 임상적 내용까지 좋은 강의를 해주셔서 너무 좋았습니다.</p>
@@ -2483,8 +2703,8 @@
         </div>
 
         <div class="apply" id="real-oneday-apply">
-          <h3>2027년 1월 24일(일) 과정 신청</h3>
-          <p class="apply-desc">2027년 1월 24일(일) 10:00~17:00 · 리얼무브먼트 약수점 · 정원 4~6명. 신청 확인 후 개별 연락드립니다. 12월 13일(일) 10:00–17:00 과정은 마감되어 신청할 수 없습니다.</p>
+          <h3>패시브 스트레칭 원데이 신청</h3>
+          <p class="apply-desc">1차 2027년 1월 24일(일) 10:00~17:00 · 리얼무브먼트 약수점 · 정원 4~6명. 2차 2027년 2월은 사전 대기이며 정확한 일정은 추후 공지합니다. 12월 13일(일) 과정은 마감되어 신청할 수 없습니다. 확인 후 개별 연락드립니다.</p>
           <form class="apply-form" data-course="Re:Al 움직임 과정" data-course-code="real" data-success="apply-success-real-od" data-error="apply-error-real-od">
             <div class="f-row">
               <div class="f-field">
@@ -2518,10 +2738,22 @@
                 <label for="real-od-type">신청 과정 <span class="req">*</span></label>
                 <select id="real-od-type" name="applyType" required>
                   <option value="">선택해 주세요</option>
-                  <option value="12월 13일 마감" disabled>12월 13일(일) 10:00–17:00 · 마감</option>
-                  <option value="2027-01-24">2027년 1월 24일(일) 과정 신청</option>
+                  <option value="2027년 1월 24일(일)">2027년 1월 24일(일)</option>
+                  <option value="2027년 2월 사전 대기 (정확한 일정은 추후 공지)">2027년 2월 사전 대기 (정확한 일정은 추후 공지)</option>
                 </select>
               </div>
+            </div>
+            <div class="f-field">
+              <label for="real-od-source">유입 경로</label>
+              <select id="real-od-source" name="source">
+                <option value="">선택해 주세요 (선택)</option>
+                <option value="인스타 광고">인스타 광고</option>
+                <option value="인스타그램">인스타그램</option>
+                <option value="네이버 블로그">네이버 블로그</option>
+                <option value="물작메 카페">물작메 카페</option>
+                <option value="지인 추천">지인 추천</option>
+                <option value="기타">기타</option>
+              </select>
             </div>
             <div class="f-field is-wide">
               <label for="real-od-note">문의사항</label>
@@ -2618,13 +2850,13 @@
         <div class="prep-value">
           <h3>신청 전에 먼저 확인하세요</h3>
           <ul>
-            <li>패시브 원데이는 12월 13일 과정이 마감되었습니다. 2027년 1월 24일(일) 과정을 모집합니다. PAR 전체가 필요하면 이 정규반을 고르세요.</li>
+            <li>패시브 원데이는 12월 13일 과정이 마감되었습니다. 1차 2027년 1월 24일(일), 2차 2월 사전 대기를 받습니다. PAR 전체가 필요하면 이 정규반을 고르세요.</li>
             <li>평가 후 움직임으로 유지하는 축이라, 테크닉 나열이 아니라 포지션을 올리며 같은 순서를 반복합니다.</li>
             <li>CMT와 함께면 통합 신청(278만→222만)이 있습니다. CMT 탭에서 “통합과정 희망”을 선택하세요.</li>
           </ul>
         </div>
         <div class="facts">
-          <div class="fact"><div class="k">일정</div><div class="v">매년 5월 / 11월 시작<br>10:00–17:00 · 6시간씩 3일</div></div>
+          <div class="fact"><div class="k">일정</div><div class="v">매년 5월·11월<br>1차 2027년 5월 개강<br>2차 2027년 11월 사전 대기<br>10:00–17:00 · 6시간씩 3일</div></div>
           <div class="fact"><div class="k">장소</div><div class="v">리얼무브먼트 약수점</div></div>
           <div class="fact"><div class="k">대상</div><div class="v">누구나<br>PAR 전체 3일</div></div>
         </div>
@@ -2716,8 +2948,8 @@
           <p>CMT + Re:Al 정규 통합 시 278만 → 222만(20%↓). 통합은 CMT 탭에서 “통합과정 희망”을 선택해 주세요.</p>
         </div>
         <div class="apply" id="real-regular-apply">
-          <h3>신청 정보 입력</h3>
-          <p class="apply-desc">정규 과정 신청입니다. 확인 후 개별 연락드립니다.</p>
+          <h3>PAR 정규반 신청</h3>
+          <p class="apply-desc">1차 2027년 5월 개강. 2차 2027년 11월은 사전 대기이며 정확한 일정은 추후 공지합니다. 10:00–17:00 · 6시간씩 3일, 리얼무브먼트 약수점. 확인 후 개별 연락드립니다.</p>
           <form class="apply-form" data-course="Re:Al 움직임 과정" data-course-code="real" data-success="apply-success-real-rg" data-error="apply-error-real-rg">
             <div class="f-row">
               <div class="f-field">
@@ -2752,10 +2984,22 @@
                 <label for="real-rg-type">신청 과정 <span class="req">*</span></label>
                 <select id="real-rg-type" name="applyType" required>
                   <option value="">선택해 주세요</option>
-                  <option value="하반기">5월 시작</option>
-                  <option value="상반기">11월 시작</option>
+                  <option value="2027년 5월 개강">2027년 5월 개강</option>
+                  <option value="2027년 11월 사전 대기 (정확한 일정은 추후 공지)">2027년 11월 사전 대기 (정확한 일정은 추후 공지)</option>
                 </select>
               </div>
+            </div>
+            <div class="f-field">
+              <label for="real-rg-source">유입 경로</label>
+              <select id="real-rg-source" name="source">
+                <option value="">선택해 주세요 (선택)</option>
+                <option value="인스타 광고">인스타 광고</option>
+                <option value="인스타그램">인스타그램</option>
+                <option value="네이버 블로그">네이버 블로그</option>
+                <option value="물작메 카페">물작메 카페</option>
+                <option value="지인 추천">지인 추천</option>
+                <option value="기타">기타</option>
+              </select>
             </div>
             <div class="f-field is-wide">
               <label for="real-rg-note">문의사항</label>
@@ -2847,7 +3091,7 @@
           </div>
         </div>
         <div class="cross-sell">
-          <span>12월 13일 패시브 스트레칭 원데이는 마감되었습니다. 2027년 1월 24일(일) 과정을 모집합니다.</span>
+          <span>12월 13일 패시브 스트레칭 원데이는 마감되었습니다. 1차 2027년 1월 24일(일), 2차 2월 사전 대기를 받습니다.</span>
           <button type="button" data-real-track="oneday">원데이 보기</button>
         </div>
       </div>
@@ -2858,6 +3102,79 @@
 <footer class="foot">
   미카닥 박준규 · 전문가 과정 · CMT · IFC · Re:Al
 </footer>
+
+<div id="yearend-offer" class="yearend" hidden>
+  <button type="button" class="yearend-backdrop" data-yearend-close aria-label="혜택 안내 닫기"></button>
+  <div class="yearend-sheet" role="dialog" aria-modal="true" aria-labelledby="yearend-title">
+    <div class="yearend-head">
+      <p class="yearend-kicker">2026.12.31(목) 23:59 KST까지</p>
+      <h2 id="yearend-title">2027 연말 사전 신청 혜택</h2>
+      <button type="button" class="yearend-x" data-yearend-close>닫기</button>
+    </div>
+    <div class="yearend-body">
+      <p class="yearend-lead">2027년 1차 확정 기수를 <strong>2026년 12월 31일(목)까지</strong> 신청 완료하시면 기존 얼리버드가에서 <strong>10% 추가 혜택</strong>을 적용해 드립니다.</p>
+      <ul class="yearend-list">
+        <li class="yearend-item">
+          <div class="yearend-item-top">
+            <h3>CMT <span>3월 개강</span></h3>
+            <a class="btn btn-primary btn-sm" href="#cmt-regular-apply">신청</a>
+          </div>
+          <dl class="yearend-dl">
+            <div><dt>정가</dt><dd>150만 원</dd></div>
+            <div><dt>얼리버드</dt><dd>135만 원</dd></div>
+            <div class="is-final"><dt>연말 혜택가</dt><dd>121.5만 원</dd></div>
+          </dl>
+          <p class="yearend-basis">혜택 기준: 얼리버드 135만 원에서 10%</p>
+          <p class="yearend-except">신졸·동반 120만 원과 중복 불가</p>
+        </li>
+        <li class="yearend-item">
+          <div class="yearend-item-top">
+            <h3>IFC <span>4월 개강</span></h3>
+            <a class="btn btn-primary btn-sm" href="#ifc-regular-apply">신청</a>
+          </div>
+          <dl class="yearend-dl">
+            <div><dt>정가</dt><dd>240만 원</dd></div>
+            <div><dt>얼리버드</dt><dd>210만 원</dd></div>
+            <div class="is-final"><dt>연말 혜택가</dt><dd>189만 원</dd></div>
+          </dl>
+          <p class="yearend-basis">혜택 기준: 얼리버드 210만 원에서 10%</p>
+        </li>
+        <li class="yearend-item">
+          <div class="yearend-item-top">
+            <h3>Re:Al PAR 정규반 <span>5월 개강</span></h3>
+            <a class="btn btn-primary btn-sm" href="#real-regular-apply">신청</a>
+          </div>
+          <dl class="yearend-dl">
+            <div><dt>정가</dt><dd>128만 원</dd></div>
+            <div><dt>얼리버드</dt><dd>108만 원</dd></div>
+            <div class="is-final"><dt>연말 혜택가</dt><dd>97.2만 원</dd></div>
+          </dl>
+          <p class="yearend-basis">혜택 기준: 얼리버드 108만 원에서 10%</p>
+        </li>
+        <li class="yearend-item">
+          <div class="yearend-item-top">
+            <h3>Re:Al 패시브 원데이 <span>1월 24일</span></h3>
+            <a class="btn btn-primary btn-sm" href="#real-oneday-apply">신청</a>
+          </div>
+          <dl class="yearend-dl">
+            <div><dt>정가</dt><dd>30만 원</dd></div>
+            <div class="is-final"><dt>연말 혜택가</dt><dd>27만 원</dd></div>
+          </dl>
+          <p class="yearend-basis">혜택 기준: 정가 30만 원에서 10%</p>
+          <p class="yearend-except">교육비 지원 최대 5만 원과 합산 상한 5~6만 원 조건부 중복 가능</p>
+        </li>
+      </ul>
+      <ul class="yearend-notes">
+        <li>연말 추가 10% 혜택은 <strong>2027년 1차 확정 기수</strong> 신청자에 한해 적용되며, 2차 사전 대기 기수는 일정 확정 시 우선 안내해 드립니다.</li>
+        <li>신청 완료 기준: 2026년 12월 31일(목) 23:59까지 신청서 제출 후 개별 안내에 따라 기한 내 입금 완료 시 적용.</li>
+      </ul>
+    </div>
+    <div class="yearend-actions">
+      <button type="button" class="yearend-today" data-yearend-today>오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+<button type="button" id="yearend-fab" class="yearend-fab" hidden>연말 혜택 안내</button>
 
 <div id="fieldLightbox" class="field-lightbox" hidden>
   <button type="button" class="field-lightbox-backdrop" aria-label="사진 닫기"></button>
@@ -3010,6 +3327,12 @@
       setCmtTrack('study', false);
       return;
     }
+    if (h === 'cmt-regular-apply' || h === 'cmt-apply') {
+      show('cmt', false);
+      setCmtTrack('regular', false);
+      scrollToId('cmt-regular-apply');
+      return;
+    }
     if (h === 'cmt') {
       show('cmt', false);
       setCmtTrack('regular', false);
@@ -3018,6 +3341,12 @@
     if (h === 'ifc-research') {
       show('ifc', false);
       setIfcTrack('research', false);
+      return;
+    }
+    if (h === 'ifc-regular-apply' || h === 'ifc-apply') {
+      show('ifc', false);
+      setIfcTrack('regular', false);
+      scrollToId('ifc-regular-apply');
       return;
     }
     if (h === 'ifc') {
@@ -3261,6 +3590,8 @@
     var text = parts.join(' · ');
     var note = String((payload && payload.note) || '').trim();
     if (note) text += (text ? '\n' : '') + note.slice(0, 200);
+    var source = String((payload && payload.source) || '').trim();
+    if (source) text += (text ? '\n' : '') + '유입: ' + source;
     return text;
   }
 
@@ -3331,6 +3662,8 @@
       if (phoneWrap) syncPhoneSplit(phoneWrap);
       var phoneEl = form.querySelector('.phone-full');
       var applyTypeLabel = academyApplyDateLabel_(form);
+      var sourceEl = form.querySelector('[name="source"]');
+      var source = sourceEl ? String(sourceEl.value || '').trim() : '';
       var payload = {
         action: 'submitAcademyApply',
         course: form.getAttribute('data-course') || '',
@@ -3346,6 +3679,7 @@
         page: location.href,
         submittedAt: new Date().toISOString()
       };
+      if (source) payload.source = source;
       var adminContent = academyAdminAlimContent_(form, payload);
       var consultPayload = {
         action: 'submitConsult',
@@ -3409,6 +3743,87 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) close();
     });
+  })();
+
+  (function initYearEndOffer() {
+    var root = document.getElementById('yearend-offer');
+    var fab = document.getElementById('yearend-fab');
+    var deadline = Date.parse('2026-12-31T23:59:59+09:00');
+    var hideKey = 'academy-yearend-offer-hide-kst';
+    if (!root || !fab || !(Date.now() <= deadline)) {
+      if (root && root.parentNode) root.parentNode.removeChild(root);
+      if (fab && fab.parentNode) fab.parentNode.removeChild(fab);
+      return;
+    }
+
+    function kstDayKey(now) {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Seoul',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(now);
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function dismissedToday() {
+      try {
+        return localStorage.getItem(hideKey) === kstDayKey(new Date());
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function rememberToday() {
+      var day = kstDayKey(new Date());
+      if (!day) return;
+      try { localStorage.setItem(hideKey, day); } catch (err) {}
+    }
+
+    document.body.classList.add('yearend-live');
+
+    function setOpen(open, moveFocus) {
+      root.hidden = !open;
+      fab.hidden = !!open;
+      document.body.classList.toggle('yearend-open', !!open);
+      if (!moveFocus) return;
+      if (open) {
+        var focusEl = root.querySelector('.yearend-x');
+        if (focusEl) focusEl.focus();
+      } else if (fab) {
+        fab.focus();
+      }
+    }
+
+    root.addEventListener('click', function (e) {
+      var jump = e.target.closest('a[href^="#"]');
+      if (jump && root.contains(jump)) {
+        var id = jump.getAttribute('href').slice(1);
+        setOpen(false, false);
+        if (location.hash === '#' + id) {
+          e.preventDefault();
+          fromHash();
+        }
+        return;
+      }
+      if (e.target.closest('[data-yearend-today]')) {
+        rememberToday();
+        setOpen(false, true);
+        return;
+      }
+      if (e.target.closest('[data-yearend-close]')) setOpen(false, true);
+    });
+
+    fab.addEventListener('click', function () { setOpen(true, true); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !root.hidden) setOpen(false, true);
+    });
+
+    setOpen(!dismissedToday(), !dismissedToday());
   })();
 })();
 </script>
