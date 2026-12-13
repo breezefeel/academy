@@ -1265,8 +1265,22 @@
   .f-row:has(select[name="applyType"]) { grid-template-columns: 1fr; }
   .f-field { display: grid; gap: 6px; }
   .f-field.is-wide { grid-column: 1 / -1; }
-  .f-field label { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .f-field label { font-size: 12.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
   .f-field .req { color: var(--crimson); }
+  .f-field .f-error {
+    display: none;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--crimson-deep);
+    word-break: keep-all;
+  }
+  .f-field.is-invalid .f-error { display: block; }
+  .f-field.is-invalid input[name="nameEn"] {
+    border-color: var(--crimson);
+    background: rgba(220, 20, 60, 0.04);
+  }
   .f-field input[type="text"],
   .f-field input[type="tel"],
   .f-field select,
@@ -1284,6 +1298,7 @@
     grid-template-columns: 58px auto minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 6px;
+    max-width: 460px;
   }
   .f-field .phone-split input {
     width: 100%;
@@ -1944,6 +1959,13 @@
               <input type="text" id="cmt-name" name="name" required autocomplete="name">
             </div>
             <div class="f-field">
+              <label for="cmt-name-en">영문 이름 (수료증 발급용) <span class="req">*</span></label>
+              <input type="text" id="cmt-name-en" name="nameEn" required autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="예: Gildong Hong (수료증 표기 기준)" aria-describedby="cmt-name-en-error">
+              <p class="f-error" id="cmt-name-en-error" role="alert"></p>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-field">
               <label for="cmt-phone-mid">연락처 <span class="req">*</span></label>
               <div class="phone-split">
                 <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
@@ -1954,8 +1976,6 @@
                 <input type="hidden" name="phone" class="phone-full" value="">
               </div>
             </div>
-          </div>
-          <div class="f-row">
             <div class="f-field">
               <label for="cmt-role">소속 <span class="req">*</span></label>
               <select id="cmt-role" name="role" required>
@@ -1967,14 +1987,14 @@
                 <option value="기타">기타</option>
               </select>
             </div>
-            <div class="f-field">
-              <label for="cmt-type">사전 등록 <span class="req">*</span></label>
-              <select id="cmt-type" name="applyType" required>
-                <option value="">선택해 주세요</option>
-                <option value="2027년 3월 7일(일) 개강 (6회)">2027년 3월 7일(일) 개강 (6회)</option>
-                <option value="2027년 9월 사전 대기 (정확한 일정은 추후 공지)">2027년 9월 사전 대기 (정확한 일정은 추후 공지)</option>
-              </select>
-            </div>
+          </div>
+          <div class="f-field">
+            <label for="cmt-type">사전 등록 <span class="req">*</span></label>
+            <select id="cmt-type" name="applyType" required>
+              <option value="">선택해 주세요</option>
+              <option value="2027년 3월 7일(일) 개강 (6회)">2027년 3월 7일(일) 개강 (6회)</option>
+              <option value="2027년 9월 사전 대기 (정확한 일정은 추후 공지)">2027년 9월 사전 대기 (정확한 일정은 추후 공지)</option>
+            </select>
           </div>
           <div class="f-field">
             <label for="cmt-source">유입 경로</label>
@@ -2000,7 +2020,7 @@
           </div>
           <label class="f-consent">
             <input type="checkbox" name="consent" required>
-            <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
+            <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·영문 이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
           </label>
           <div class="f-submit-row">
             <button type="submit" class="btn btn-primary btn-sm">사전 등록 접수하기</button>
@@ -2168,15 +2188,20 @@
                 <input type="text" id="cmt-study-name" name="name" required autocomplete="name">
               </div>
               <div class="f-field">
-                <label for="cmt-study-phone-mid">연락처 <span class="req">*</span></label>
-                <div class="phone-split">
-                  <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
-                  <span class="phone-dash" aria-hidden="true">-</span>
-                  <input class="phone-mid" id="cmt-study-phone-mid" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="중간 4자리">
-                  <span class="phone-dash" aria-hidden="true">-</span>
-                  <input class="phone-tail" id="cmt-study-phone-tail" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="뒷자리 4자리">
-                  <input type="hidden" name="phone" class="phone-full" value="">
-                </div>
+                <label for="cmt-study-name-en">영문 이름 (수료증 발급용) <span class="req">*</span></label>
+                <input type="text" id="cmt-study-name-en" name="nameEn" required autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="예: Gildong Hong (수료증 표기 기준)" aria-describedby="cmt-study-name-en-error">
+                <p class="f-error" id="cmt-study-name-en-error" role="alert"></p>
+              </div>
+            </div>
+            <div class="f-field">
+              <label for="cmt-study-phone-mid">연락처 <span class="req">*</span></label>
+              <div class="phone-split">
+                <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
+                <span class="phone-dash" aria-hidden="true">-</span>
+                <input class="phone-mid" id="cmt-study-phone-mid" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="중간 4자리">
+                <span class="phone-dash" aria-hidden="true">-</span>
+                <input class="phone-tail" id="cmt-study-phone-tail" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="뒷자리 4자리">
+                <input type="hidden" name="phone" class="phone-full" value="">
               </div>
             </div>            
             <input type="hidden" name="applyType" value="스터디 모임">
@@ -2186,7 +2211,7 @@
             </div>
             <label class="f-consent">
               <input type="checkbox" name="consent" required>
-              <span>안내 연락 목적으로 개인정보(이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
+              <span>안내 연락 목적으로 개인정보(이름·영문 이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
             </label>
             <div class="f-submit-row">
               <button type="submit" class="btn btn-primary btn-sm">스터디 참여하기</button>
@@ -2330,6 +2355,13 @@
               <input type="text" id="ifc-name" name="name" required autocomplete="name">
             </div>
             <div class="f-field">
+              <label for="ifc-name-en">영문 이름 (수료증 발급용) <span class="req">*</span></label>
+              <input type="text" id="ifc-name-en" name="nameEn" required autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="예: Gildong Hong (수료증 표기 기준)" aria-describedby="ifc-name-en-error">
+              <p class="f-error" id="ifc-name-en-error" role="alert"></p>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="f-field">
               <label for="ifc-phone-mid">연락처 <span class="req">*</span></label>
               <div class="phone-split">
                 <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
@@ -2340,8 +2372,6 @@
                 <input type="hidden" name="phone" class="phone-full" value="">
               </div>
             </div>
-          </div>
-          <div class="f-row">
             <div class="f-field">
               <label for="ifc-role">소속 <span class="req">*</span></label>
               <select id="ifc-role" name="role" required>
@@ -2353,14 +2383,14 @@
                 <option value="기타">기타</option>
               </select>
             </div>
-            <div class="f-field">
-              <label for="ifc-type">사전 등록 <span class="req">*</span></label>
-              <select id="ifc-type" name="applyType" required>
-                <option value="">선택해 주세요</option>
-                <option value="2027년 4월 개강">2027년 4월 개강</option>
-                <option value="2027년 10월 사전 대기 (정확한 일정은 추후 공지)">2027년 10월 사전 대기 (정확한 일정은 추후 공지)</option>
-              </select>
-            </div>
+          </div>
+          <div class="f-field">
+            <label for="ifc-type">사전 등록 <span class="req">*</span></label>
+            <select id="ifc-type" name="applyType" required>
+              <option value="">선택해 주세요</option>
+              <option value="2027년 4월 개강">2027년 4월 개강</option>
+              <option value="2027년 10월 사전 대기 (정확한 일정은 추후 공지)">2027년 10월 사전 대기 (정확한 일정은 추후 공지)</option>
+            </select>
           </div>
           <div class="f-field">
             <label for="ifc-source">유입 경로</label>
@@ -2380,7 +2410,7 @@
           </div>
           <label class="f-consent">
             <input type="checkbox" name="consent" required>
-            <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
+            <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·영문 이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
           </label>
           <div class="f-submit-row">
             <button type="submit" class="btn btn-primary btn-sm">사전 등록 접수하기</button>
@@ -2545,15 +2575,20 @@
                 <input type="text" id="ifc-research-name" name="name" required autocomplete="name">
               </div>
               <div class="f-field">
-                <label for="ifc-research-phone-mid">연락처 <span class="req">*</span></label>
-                <div class="phone-split">
-                  <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
-                  <span class="phone-dash" aria-hidden="true">-</span>
-                  <input class="phone-mid" id="ifc-research-phone-mid" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="중간 4자리">
-                  <span class="phone-dash" aria-hidden="true">-</span>
-                  <input class="phone-tail" id="ifc-research-phone-tail" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="뒷자리 4자리">
-                  <input type="hidden" name="phone" class="phone-full" value="">
-                </div>
+                <label for="ifc-research-name-en">영문 이름 (수료증 발급용) <span class="req">*</span></label>
+                <input type="text" id="ifc-research-name-en" name="nameEn" required autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="예: Gildong Hong (수료증 표기 기준)" aria-describedby="ifc-research-name-en-error">
+                <p class="f-error" id="ifc-research-name-en-error" role="alert"></p>
+              </div>
+            </div>
+            <div class="f-field">
+              <label for="ifc-research-phone-mid">연락처 <span class="req">*</span></label>
+              <div class="phone-split">
+                <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
+                <span class="phone-dash" aria-hidden="true">-</span>
+                <input class="phone-mid" id="ifc-research-phone-mid" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="중간 4자리">
+                <span class="phone-dash" aria-hidden="true">-</span>
+                <input class="phone-tail" id="ifc-research-phone-tail" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="0000" autocomplete="off" aria-label="뒷자리 4자리">
+                <input type="hidden" name="phone" class="phone-full" value="">
               </div>
             </div>            
             <input type="hidden" name="applyType" value="연구 모임">
@@ -2563,7 +2598,7 @@
             </div>
             <label class="f-consent">
               <input type="checkbox" name="consent" required>
-              <span>안내 연락 목적으로 개인정보(이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
+              <span>안내 연락 목적으로 개인정보(이름·영문 이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
             </label>
             <div class="f-submit-row">
               <button type="submit" class="btn btn-primary btn-sm">연구모임 참여하기</button>
@@ -2712,6 +2747,13 @@
                 <input type="text" id="real-od-name" name="name" required autocomplete="name">
               </div>
               <div class="f-field">
+                <label for="real-od-name-en">영문 이름 (수료증 발급용) <span class="req">*</span></label>
+                <input type="text" id="real-od-name-en" name="nameEn" required autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="예: Gildong Hong (수료증 표기 기준)" aria-describedby="real-od-name-en-error">
+                <p class="f-error" id="real-od-name-en-error" role="alert"></p>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-field">
                 <label for="real-od-phone-mid">연락처 <span class="req">*</span></label>
                 <div class="phone-split">
                   <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
@@ -2722,8 +2764,6 @@
                   <input type="hidden" name="phone" class="phone-full" value="">
                 </div>
               </div>
-            </div>
-            <div class="f-row">
               <div class="f-field">
                 <label for="real-od-role">소속 <span class="req">*</span></label>
                 <select id="real-od-role" name="role" required>
@@ -2734,14 +2774,14 @@
                   <option value="기타">기타</option>
                 </select>
               </div>
-              <div class="f-field">
-                <label for="real-od-type">신청 과정 <span class="req">*</span></label>
-                <select id="real-od-type" name="applyType" required>
-                  <option value="">선택해 주세요</option>
-                  <option value="2027년 1월 24일(일)">2027년 1월 24일(일)</option>
-                  <option value="2027년 2월 사전 대기 (정확한 일정은 추후 공지)">2027년 2월 사전 대기 (정확한 일정은 추후 공지)</option>
-                </select>
-              </div>
+            </div>
+            <div class="f-field">
+              <label for="real-od-type">신청 과정 <span class="req">*</span></label>
+              <select id="real-od-type" name="applyType" required>
+                <option value="">선택해 주세요</option>
+                <option value="2027년 1월 24일(일)">2027년 1월 24일(일)</option>
+                <option value="2027년 2월 사전 대기 (정확한 일정은 추후 공지)">2027년 2월 사전 대기 (정확한 일정은 추후 공지)</option>
+              </select>
             </div>
             <div class="f-field">
               <label for="real-od-source">유입 경로</label>
@@ -2761,7 +2801,7 @@
             </div>
             <label class="f-consent">
               <input type="checkbox" name="consent" required>
-              <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
+              <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·영문 이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
             </label>
             <div class="f-submit-row">
               <button type="submit" class="btn btn-primary btn-sm">신청 접수하기</button>
@@ -2957,6 +2997,13 @@
                 <input type="text" id="real-rg-name" name="name" required autocomplete="name">
               </div>
               <div class="f-field">
+                <label for="real-rg-name-en">영문 이름 (수료증 발급용) <span class="req">*</span></label>
+                <input type="text" id="real-rg-name-en" name="nameEn" required autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="예: Gildong Hong (수료증 표기 기준)" aria-describedby="real-rg-name-en-error">
+                <p class="f-error" id="real-rg-name-en-error" role="alert"></p>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-field">
                 <label for="real-rg-phone-mid">연락처 <span class="req">*</span></label>
                 <div class="phone-split">
                   <input class="phone-head" type="text" value="010" readonly tabindex="-1" aria-hidden="true">
@@ -2967,8 +3014,6 @@
                   <input type="hidden" name="phone" class="phone-full" value="">
                 </div>
               </div>
-            </div>
-            <div class="f-row">
               <div class="f-field">
                 <label for="real-rg-role">소속 <span class="req">*</span></label>
                 <select id="real-rg-role" name="role" required>
@@ -2980,14 +3025,14 @@
                   <option value="기타">기타</option>
                 </select>
               </div>
-              <div class="f-field">
-                <label for="real-rg-type">신청 과정 <span class="req">*</span></label>
-                <select id="real-rg-type" name="applyType" required>
-                  <option value="">선택해 주세요</option>
-                  <option value="2027년 5월 개강">2027년 5월 개강</option>
-                  <option value="2027년 11월 사전 대기 (정확한 일정은 추후 공지)">2027년 11월 사전 대기 (정확한 일정은 추후 공지)</option>
-                </select>
-              </div>
+            </div>
+            <div class="f-field">
+              <label for="real-rg-type">신청 과정 <span class="req">*</span></label>
+              <select id="real-rg-type" name="applyType" required>
+                <option value="">선택해 주세요</option>
+                <option value="2027년 5월 개강">2027년 5월 개강</option>
+                <option value="2027년 11월 사전 대기 (정확한 일정은 추후 공지)">2027년 11월 사전 대기 (정확한 일정은 추후 공지)</option>
+              </select>
             </div>
             <div class="f-field">
               <label for="real-rg-source">유입 경로</label>
@@ -3007,7 +3052,7 @@
             </div>
             <label class="f-consent">
               <input type="checkbox" name="consent" required>
-              <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
+              <span>신청 확인 및 안내 연락 목적으로 개인정보(이름·영문 이름·연락처)를 수집하는 것에 동의합니다.<span class="req">*</span></span>
             </label>
             <div class="f-submit-row">
               <button type="submit" class="btn btn-primary btn-sm">신청 접수하기</button>
@@ -3536,6 +3581,9 @@
 
   // ── 신청 폼 전송: 시트 저장 + 과정별 알림톡 + 관리자 상담 알림톡 ──
   // 운영 시트(CONFIG.SHEET_ID)의 '전문가과정' 탭. 시트 ID를 바꾼 뒤 웹 앱을 다시 배포해야 합니다.
+  // nameEn(영문 이름)은 신청 페이로드와 관리자 알림 본문(summaryText)에 들어갑니다.
+  // Apps Script가 모르는 키를 열로 자동 추가하지 않으면, '전문가과정' 탭에 영문 이름 열을 만들고
+  // submitAcademyApply에서 nameEn을 그 열에 기록한 뒤 웹 앱을 다시 배포해야 시트에 남습니다.
   // 관리자 알림: 힐링트리 상담 템플릿 KA01TP260511013906579ohVINxNV1qM (#{이름} #{전화번호} #{내용})
   var APPLY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwVJSc6rY5tcBSB1VaRi4DBEXGyUBr1ADFfs6QEA9Z9bu0G-0mdMAv374-MdPVYMnSaeQ/exec';
 
@@ -3580,6 +3628,29 @@
     return hv;
   }
 
+  function normalizeEnglishName(value) {
+    return String(value || '').trim().replace(/\s+/g, ' ');
+  }
+
+  function tidyEnglishNameLive(value) {
+    var raw = String(value || '');
+    var core = raw.replace(/^\s+/, '').replace(/\s+/g, ' ').replace(/\s$/, '');
+    if (!core) return '';
+    return /\s$/.test(raw) ? core + ' ' : core;
+  }
+
+  function englishNameError(value) {
+    var v = normalizeEnglishName(value);
+    if (!v) return '영문 이름을 입력해 주세요.';
+    if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(v)) {
+      return '한글은 사용할 수 없습니다. 수료증에 표기할 영문 이름을 입력해 주세요. (예: Gildong Hong)';
+    }
+    if (!/^[A-Za-z][A-Za-z .'\u2019-]*$/.test(v)) {
+      return '영문 이름은 영문 알파벳으로 입력해 주세요. 공백, 하이픈(-), 마침표(.), 아포스트로피(\')만 함께 쓸 수 있습니다. (예: Gildong Hong)';
+    }
+    return '';
+  }
+
   function academyAdminAlimContent_(form, payload) {
     var course = academyCourseShort_(form);
     if (payload && payload.bundle) course = course ? (course === 'CMT' ? 'CMT+Re:Al' : course + '+Re:Al') : 'CMT+Re:Al';
@@ -3588,6 +3659,8 @@
     if (course) parts.push(course);
     if (dateLabel && dateLabel !== course) parts.push(dateLabel);
     var text = parts.join(' · ');
+    var nameEn = String((payload && payload.nameEn) || '').trim();
+    if (nameEn) text += (text ? '\n' : '') + '영문 이름: ' + nameEn;
     var note = String((payload && payload.note) || '').trim();
     if (note) text += (text ? '\n' : '') + note.slice(0, 200);
     var source = String((payload && payload.source) || '').trim();
@@ -3654,9 +3727,56 @@
       });
     }
 
+    var nameEnEl = form.querySelector('[name="nameEn"]');
+    var nameEnTouched = false;
+
+    function paintEnglishName(showInline) {
+      if (!nameEnEl) return '';
+      var msg = englishNameError(nameEnEl.value);
+      nameEnEl.setCustomValidity(msg);
+      var field = nameEnEl.closest('.f-field');
+      var err = field ? field.querySelector('.f-error') : null;
+      if (err) err.textContent = showInline && msg ? msg : '';
+      if (field) field.classList.toggle('is-invalid', !!(showInline && msg));
+      return msg;
+    }
+
+    if (nameEnEl) {
+      paintEnglishName(false);
+      nameEnEl.addEventListener('input', function () {
+        var tidy = tidyEnglishNameLive(nameEnEl.value);
+        if (tidy !== nameEnEl.value) {
+          var pos = nameEnEl.selectionStart || 0;
+          var delta = nameEnEl.value.length - tidy.length;
+          nameEnEl.value = tidy;
+          var next = Math.max(0, pos - delta);
+          if (nameEnEl.setSelectionRange) nameEnEl.setSelectionRange(next, next);
+        }
+        paintEnglishName(nameEnTouched);
+      });
+      nameEnEl.addEventListener('blur', function () {
+        nameEnEl.value = normalizeEnglishName(nameEnEl.value);
+        if (nameEnEl.value) nameEnTouched = true;
+        paintEnglishName(nameEnTouched);
+      });
+      nameEnEl.addEventListener('invalid', function () {
+        nameEnTouched = true;
+        paintEnglishName(true);
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (errorBox) errorBox.classList.remove('is-show');
+      if (nameEnEl) {
+        nameEnEl.value = normalizeEnglishName(nameEnEl.value);
+        nameEnTouched = true;
+        if (paintEnglishName(true)) {
+          nameEnEl.reportValidity();
+          nameEnEl.focus();
+          return;
+        }
+      }
 
       var phoneWrap = form.querySelector('.phone-split');
       if (phoneWrap) syncPhoneSplit(phoneWrap);
@@ -3669,6 +3789,7 @@
         course: form.getAttribute('data-course') || '',
         courseCode: form.getAttribute('data-course-code') || '',
         name: (form.querySelector('[name="name"]') || {}).value || '',
+        nameEn: nameEnEl ? normalizeEnglishName(nameEnEl.value) : '',
         phone: phoneEl ? phoneEl.value : '',
         role: (form.querySelector('[name="role"]') || {}).value || '',
         applyType: applyTypeLabel || (form.querySelector('[name="applyType"]') || {}).value || '',
@@ -3684,6 +3805,7 @@
       var consultPayload = {
         action: 'submitConsult',
         name: payload.name,
+        nameEn: payload.nameEn || undefined,
         phone: String(payload.phone || '').replace(/\D/g, ''),
         flow: 'expert',
         summaryText: adminContent,
