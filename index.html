@@ -3237,6 +3237,8 @@
   </div>
 </div>
 
+<script src="js/academy-tracking-config.js"></script>
+<script src="js/utm-attribution.js"></script>
 <script>
 (function () {
   // ── 탭 라우팅 ──
@@ -3247,6 +3249,26 @@
     ifc: document.getElementById('panel-ifc'),
     real: document.getElementById('panel-real')
   };
+
+  function academyHashRoute_() {
+    if (window.AcademyAttribution && AcademyAttribution.routeFromLocation) {
+      return AcademyAttribution.routeFromLocation(location) || 'home';
+    }
+    var raw = String(location.hash || '#home').replace(/^#/, '');
+    var cut = raw.search(/[?&]/);
+    if (cut >= 0) raw = raw.slice(0, cut);
+    return raw || 'home';
+  }
+
+  function academyHistoryUrl_(hash) {
+    var nextHash = String(hash || '');
+    if (nextHash && nextHash.charAt(0) !== '#') nextHash = '#' + nextHash;
+    var search = location.search || '';
+    if (window.AcademyAttribution && AcademyAttribution.currentSearchFromState) {
+      search = AcademyAttribution.currentSearchFromState(AcademyAttribution.getState(), location.search) || search;
+    }
+    return location.pathname + search + nextHash;
+  }
 
   function show(name, push) {
     if (!panels[name]) name = 'home';
@@ -3265,7 +3287,7 @@
     window.scrollTo(0, 0);
     if (push !== false) {
       var hash = name === 'home' ? '#home' : '#' + name;
-      if (location.hash !== hash) history.pushState({ tab: name }, '', hash);
+      if (location.hash !== hash) history.pushState({ tab: name }, '', academyHistoryUrl_(hash));
     }
   }
 
@@ -3290,7 +3312,7 @@
     });
     if (push && valid) {
       var next = track === 'study' ? '#cmt-study' : '#cmt';
-      if (location.hash !== next) history.pushState({ tab: 'cmt', track: track }, '', next);
+      if (location.hash !== next) history.pushState({ tab: 'cmt', track: track }, '', academyHistoryUrl_(next));
     }
   }
 
@@ -3315,7 +3337,7 @@
     });
     if (push && valid) {
       var next = track === 'research' ? '#ifc-research' : '#ifc';
-      if (location.hash !== next) history.pushState({ tab: 'ifc', track: track }, '', next);
+      if (location.hash !== next) history.pushState({ tab: 'ifc', track: track }, '', academyHistoryUrl_(next));
     }
   }
 
@@ -3340,7 +3362,7 @@
     });
     if (push && valid) {
       var next = '#real-' + track;
-      if (location.hash !== next) history.pushState({ tab: 'real', track: track }, '', next);
+      if (location.hash !== next) history.pushState({ tab: 'real', track: track }, '', academyHistoryUrl_(next));
     }
   }
 
@@ -3352,7 +3374,7 @@
   }
 
   function fromHash() {
-    var h = (location.hash || '#home').replace('#', '');
+    var h = academyHashRoute_();
     if (h === 'why' || h === 'proof' || h === 'choose') {
       show('home', false);
       scrollToId(h);
@@ -3673,6 +3695,8 @@
     if (note) text += (text ? '\n' : '') + note.slice(0, 200);
     var source = String((payload && payload.source) || '').trim();
     if (source) text += (text ? '\n' : '') + '유입: ' + source;
+    var utmSummary = String((payload && payload.utm_summary) || '').trim();
+    if (utmSummary) text += (text ? '\n' : '') + 'UTM: ' + utmSummary;
     return text;
   }
 
@@ -3809,6 +3833,9 @@
         submittedAt: new Date().toISOString()
       };
       if (source) payload.source = source;
+      if (window.AcademyAttribution && AcademyAttribution.applyToPayload) {
+        AcademyAttribution.applyToPayload(payload, AcademyAttribution.getState());
+      }
       var adminContent = academyAdminAlimContent_(form, payload);
       var consultPayload = {
         action: 'submitConsult',
